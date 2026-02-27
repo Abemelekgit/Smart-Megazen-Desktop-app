@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Global Reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden; /* The app is a single-screen layout — inner panels scroll */
+}
+
+/* ─── Scrollbar Styling (Command-Center Aesthetic) ──────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a; /* slate-900 */
+}
+::-webkit-scrollbar-thumb {
+  background: #334155; /* slate-700 */
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6; /* blue-500 */
+}
+
+/* ─── Component Utilities ───────────────────────────────────────────────────── */
+@layer components {
+  /* Glass card used for sensor tiles and panels */
+  .cc-card {
+    @apply bg-slate-900 border border-slate-800 rounded-xl p-4;
+  }
+
+  /* Small status badge */
+  .cc-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Sidebar navigation item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400
+           hover:bg-slate-800 hover:text-slate-100 transition-colors duration-150 cursor-pointer;
+  }
+  .nav-item.active {
+    @apply bg-blue-500/10 text-blue-400 border border-blue-500/20;
+  }
+
+  /* Data value display (large metric) */
+  .metric-value {
+    @apply text-2xl font-bold tabular-nums;
+  }
+
+  /* Pulse dot for live status indicator */
+  .pulse-dot {
+    @apply relative inline-flex h-2.5 w-2.5;
+  }
+  .pulse-dot::before {
+    content: '';
+    @apply absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping;
+  }
+  .pulse-dot::after {
+    content: '';
+    @apply relative inline-flex rounded-full h-2.5 w-2.5;
+  }
+}
+
+/* ─── Custom Animations ─────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes criticalPulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(239, 68, 68, 0.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);   }
+}
+.animate-critical {
+  animation: criticalPulse 1.5s ease-in-out infinite;
+}
+
+/* ─── Electron drag region (custom title bar on macOS) ──────────────────────── */
+.title-bar-drag {
+  -webkit-app-region: drag;
+}
+.title-bar-no-drag {
+  -webkit-app-region: no-drag;
+}
