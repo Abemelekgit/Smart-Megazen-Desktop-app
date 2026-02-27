@@ -7,12 +7,11 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "concurrently -k \"vite\" \"node electron-wait-vite.js\"",
-    "start": "concurrently -k \"vite\" \"node electron-wait-vite.js\"",
-    "electron": "ELECTRON_OZONE_PLATFORM_HINT=wayland electron . --enable-features=UseOzonePlatform --ozone-platform=wayland",
-    "run:app": "vite build && ELECTRON_OZONE_PLATFORM_HINT=wayland NODE_ENV=production electron . --enable-features=UseOzonePlatform --ozone-platform=wayland",
+    "start": "npm run build:ui && ELECTRON_OZONE_PLATFORM_HINT=wayland NODE_ENV=production node_modules/.bin/electron . --enable-features=UseOzonePlatform --ozone-platform=wayland",
+    "build:ui": "vite build",
     "build": "vite build && electron-builder",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:ui": "vite"
   },
   "dependencies": {
     "firebase": "^10.12.2",

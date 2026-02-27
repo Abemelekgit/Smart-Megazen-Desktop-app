@@ -52,12 +52,7 @@ function createMainWindow() {
     console.error(`[main] did-fail-load: ${errorCode} ${errorDescription} → ${url}`);
   });
 
-  // ── Open DevTools embedded (bottom panel) in development ────────────────────
-  if (isDev) {
-    mainWindow.webContents.once('dom-ready', () => {
-      mainWindow.webContents.openDevTools({ mode: 'bottom' });
-    });
-  }
+  // ── DevTools: only open via View menu or Ctrl+Shift+I ─────────────────────
 
   // ── Prevent internal navigation hijacks ─────────────────────────────────────
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
